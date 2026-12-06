@@ -1,2 +1,2 @@
 # Ismail-Ai
-My personal Ai asstant 
+My personal Ai assistant 
