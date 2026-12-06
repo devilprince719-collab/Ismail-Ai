@@ -1,1 +1,78 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ismail AI</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #58a6ff; }
+#chat {
+  height: 55vh;
+  overflow-y: auto;
+  background: #1b293d;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+}
+.message {
+  background: #30435e;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+input {
+  width: 65%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 12px;
+  background: #3478f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h1>🤖 Ismail AI</h1>
+<p>তোমার ব্যক্তিগত AI সহকারী ❤️</p>
+<div id="chat">
+<div class="message">আসসালামু আলাইকুম! আমি Ismail AI। আমাকে কিছু জিজ্ঞাসা করো।</div>
+</div>
+<br>
+<input id="question" placeholder="এখানে লিখো...">
+<button onclick="sendMessage()">Send</button>
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
+  if (!question) return;
+
+  const user = document.createElement("div");
+  user.className = "message";
+  user.textContent = "তুমি: " + question;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent = "Ismail AI: আমি এখনো AI সার্ভারের সাথে যুক্ত হইনি।";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
